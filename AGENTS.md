@@ -7,7 +7,7 @@ This repository contains the CV (curriculum vitae) of Michael Trullas Garcia.
 - `index.html` — the CV in HTML.
 - `styles.css` — all styling, including print styles.
 - `logos/` — company logos referenced by `index.html`.
-- `update-stars.py` — refreshes the star counts in the Opensource contributions list.
+- `update-stars.py` — refreshes the star counts in the Open-source contributions list.
 - `MichaelTrullasGarciaCV.pdf` — the generated PDF (deliverable).
 - `MichaelTrullasGarciaCV.docx` — legacy Word export.
 
@@ -18,7 +18,7 @@ This repository contains the CV (curriculum vitae) of Michael Trullas Garcia.
 - The CV should be at most **2 pages** when printed. If content overflows, condense it instead of enlarging fonts.
 - Keep `break-inside: avoid` on `.experience`, `.two-col` and small `.section`s so entries never split across pages. The long Work Experience section must stay splittable between entries (`.section:has(.experience) { break-inside: auto; }`) or it gets pushed to page 2 and the CV overflows to 3 pages.
 - Base font size is 10pt with `Segoe UI`; keep the blue accent color `#2b5797`. Do not introduce new fonts or colors without a reason.
-- When editing the CV, keep the structure: Header (name, contact, links) → Summary → Work Experience (newest first) → Opensource contributions → Languages / More information.
+- When editing the CV, keep the structure: Header (name, contact, links) → Summary → Work Experience (newest first) → Open-source contributions → Languages / More information.
 - Do not add code comments unless explicitly asked.
 
 ## Generating the PDF
@@ -36,7 +36,7 @@ python validate-pdf.py
 
 ## Refreshing contribution stars
 
-Star counts in the Opensource contributions list go stale. To refresh them from the GitHub API, then regenerate the PDF:
+Star counts in the Open-source contributions list go stale. To refresh them from the GitHub API, then regenerate the PDF:
 
 ```powershell
 python update-stars.py
