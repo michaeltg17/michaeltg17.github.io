@@ -7,6 +7,7 @@ This repository contains the CV (curriculum vitae) of Michael Trullas Garcia.
 - `index.html` — the CV in HTML.
 - `styles.css` — all styling, including print styles.
 - `logos/` — company logos referenced by `index.html`.
+- `update-stars.py` — refreshes the star counts in the Opensource contributions list.
 - `MichaelTrullasGarciaCV.pdf` — the generated PDF (deliverable).
 - `MichaelTrullasGarciaCV.docx` — legacy Word export.
 
@@ -32,3 +33,17 @@ python validate-pdf.py
 - `generate-pdf.ps1` prints `index.html` to PDF with headless Chrome (falls back to Edge), honoring the `@page` A4 size and `--no-pdf-header-footer`, and atomically replaces `MichaelTrullasGarciaCV.pdf` (via `cv_tmp.pdf`) to avoid OneDrive file locks.
 - `validate-pdf.py` checks the PDF is A4 (595.28 × 841.89 pt ±2) and ≤ 2 pages, and prints the first/last 100 chars of each page so you can eyeball page splits. Requires `pip install pypdf`.
 - Open the PDF to verify it looks correct and has no broken page splits.
+
+## Refreshing contribution stars
+
+Star counts in the Opensource contributions list go stale. To refresh them from the GitHub API, then regenerate the PDF:
+
+```powershell
+python update-stars.py
+.\generate-pdf.ps1
+python validate-pdf.py
+```
+
+- `update-stars.py` reads the `<li>` entries of `ul.oss-list` in `index.html`, fetches each repository's `stargazers_count` from `https://api.github.com/repos/{repo}` (unauthenticated, no extra dependencies), rewrites the numbers and keeps the list sorted by stars, descending. Repositories that cannot be reached are left unchanged and reported as a warning.
+- Adding a contribution is still manual: add the `<li>` with the repository link, then run the script to fill in its stars and re-sort.
+- One extra list entry is fine, but re-run `validate-pdf.py` afterwards: if the list no longer fits, the whole section moves to the next page and the CV overflows to 3 pages.

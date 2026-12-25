@@ -9,6 +9,9 @@ MAX_PAGES = 2
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+
     root = os.path.dirname(os.path.abspath(__file__))
     pdf_path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(root, "MichaelTrullasGarciaCV.pdf")
 
